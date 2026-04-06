@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADNAN WOOD STORE - Premium Wooden Furniture</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #5C3D2E;
+            --primary-light: #7A5C4F;
+            --secondary: #E8D5C4;
+            --accent: #B85C38;
+            --bg: #FAF7F2;
+            --bg-dark: #F0EBE3;
+            --text: #2D2D2D;
+            --text-light: #6B6B6B;
+            --white: #FFFFFF;
+            --gold: #D4A574;
+            --shadow: 0 2px 15px rgba(0,0,0,0.1);
+            --shadow-hover: 0 5px 25px rgba(0,0,0,0.15);
+            --transition: all 0.3s ease;
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* Top Bar */
+        .top-bar { background: var(--primary); color: var(--white); padding: 8px 0; font-size: 13px; }
+        .top-bar-content { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; }
+        .top-bar span { display: flex; align-items: center; gap: 5px; }
+
+        /* Header */
+        .header { background: var(--white); box-shadow: var(--shadow); position: sticky; top: 0; z-index: 1000; }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; max-width: 1200px; margin: 0 auto; }
+        .header-left { display: flex; align-items: center; gap: 15px; }
+        .logo { font-size: 28px; font-weight: 700; color: var(--primary); letter-spacing: 1px; }
+        .logo span { color: var(--accent); }
+        .nav-menu { display: flex; gap: 25px; align-items: center; }
+        .nav-menu a { font-weight: 500; transition: var(--transition); position: relative; }
+        .nav-menu a:hover, .nav-menu a.active { color: var(--accent); }
+        .nav-menu a.active::after { content: ''; position: absolute; bottom: -5px; left: 0; right: 0; height: 2px; background: var(--accent); }
+        .cart-link { position: relative; display: flex; align-items: center; gap: 5px; }
+        .cart-count { background: var(--accent); color: var(--white); border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; }
+        .nav-toggle { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 5px; }
+        .nav-toggle span { width: 25px; height: 3px; background: var(--primary); transition: var(--transition); }
+        .menu-btn { display: none; background: none; border: none; cursor: pointer; padding: 5px; font-size: 28px; color: var(--primary); }
+
+        /* Slide Drawer */
+        .drawer-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 1999; }
+        .drawer-overlay.active { display: block; }
+        .slide-drawer { position: fixed; top: 0; left: -320px; width: 300px; height: 100vh; background: var(--white); box-shadow: 5px 0 25px rgba(0,0,0,0.2); z-index: 2000; transition: left 0.3s ease; overflow-y: auto; }
+        .slide-drawer.active { left: 0; }
+        .drawer-header { display: flex; justify-content: space-between; align-items: center; padding: 20px; border-bottom: 1px solid var(--bg-dark); background: var(--primary); color: var(--white); }
+        .drawer-header h3 { font-size: 20px; }
+        .drawer-close { background: none; border: none; color: var(--white); font-size: 28px; cursor: pointer; padding: 0 5px; }
+        .drawer-user { padding: 25px 20px; border-bottom: 1px solid var(--bg-dark); text-align: center; }
+        .drawer-user-icon { font-size: 50px; margin-bottom: 10px; }
+        .drawer-user p { color: var(--text-light); font-size: 14px; }
+        .drawer-user .drawer-user-name { font-weight: 600; color: var(--primary); font-size: 16px; margin-bottom: 5px; }
+        .drawer-nav { padding: 10px 0; }
+        .drawer-nav a { display: flex; align-items: center; gap: 15px; padding: 15px 20px; color: var(--text); transition: var(--transition); font-size: 15px; }
+        .drawer-nav a:hover { background: var(--bg); color: var(--accent); }
+        .drawer-nav a.active { background: var(--bg); color: var(--accent); font-weight: 600; }
+        .drawer-nav-icon { font-size: 20px; width: 24px; text-align: center; }
+        .drawer-divider { height: 1px; background: var(--bg-dark); margin: 10px 0; }
+        .drawer-footer { padding: 20px; border-top: 1px solid var(--bg-dark); text-align: center; }
+        .drawer-footer p { color: var(--text-light); font-size: 12px; }
+
+        /* Hero */
+        .hero { background: linear-gradient(rgba(92,61,46,0.6), rgba(92,61,46,0.7)), url('images/hero-bg.webp') center/cover no-repeat; color: var(--white); padding: 120px 20px; text-align: center; position: relative; overflow: hidden; }
+        .hero-content { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+        .hero h1 { font-size: 48px; margin-bottom: 20px; font-weight: 700; line-height: 1.2; }
+        .hero p { font-size: 20px; margin-bottom: 30px; opacity: 0.9; }
+        .btn { display: inline-block; padding: 14px 35px; border-radius: 5px; font-weight: 600; transition: var(--transition); cursor: pointer; border: none; font-size: 16px; }
+        .btn-primary { background: var(--accent); color: var(--white); }
+        .btn-primary:hover { background: #A04D2E; transform: translateY(-2px); }
+        .btn-secondary { background: transparent; color: var(--white); border: 2px solid var(--white); }
+        .btn-secondary:hover { background: var(--white); color: var(--primary); }
+        .btn-dark { background: var(--primary); color: var(--white); }
+        .btn-dark:hover { background: var(--primary-light); }
+
+        /* Sections */
+        .section { padding: 80px 0; }
+        .section-title { text-align: center; font-size: 36px; margin-bottom: 15px; color: var(--primary); position: relative; }
+        .section-title::after { content: ''; display: block; width: 60px; height: 3px; background: var(--accent); margin: 15px auto 0; }
+        .section-subtitle { text-align: center; color: var(--text-light); font-size: 18px; margin-bottom: 50px; }
+
+        /* Categories */
+        .categories { background: var(--white); }
+        .category-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 25px; }
+        .category-card { background: var(--bg); border-radius: 10px; overflow: hidden; transition: var(--transition); cursor: pointer; text-align: center; }
+        .category-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+        .category-img { height: 180px; background: linear-gradient(135deg, var(--secondary) 0%, var(--gold) 100%); display: flex; align-items: center; justify-content: center; font-size: 50px; overflow: hidden; }
+        .category-img img { width: 100%; height: 100%; object-fit: cover; }
+        .category-card h3 { padding: 15px; font-size: 16px; color: var(--primary); }
+
+        /* Products */
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 30px; }
+        .product-card { background: var(--white); border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); transition: var(--transition); }
+        .product-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+        .product-img { height: 250px; background: linear-gradient(135deg, var(--secondary) 0%, var(--bg-dark) 100%); display: flex; align-items: center; justify-content: center; font-size: 60px; position: relative; cursor: pointer; overflow: hidden; }
+        .product-img img { width: 100%; height: 100%; object-fit: cover; }
+        .product-img .product-emoji { font-size: 60px; }
+        .product-badge { position: absolute; top: 10px; left: 10px; background: var(--accent); color: var(--white); padding: 5px 12px; border-radius: 3px; font-size: 12px; font-weight: 600; }
+        .product-info { padding: 20px; }
+        .product-category { color: var(--text-light); font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
+        .product-name { font-size: 18px; margin: 8px 0; color: var(--primary); font-weight: 600; }
+        .product-price { font-size: 22px; color: var(--accent); font-weight: 700; margin-bottom: 15px; }
+        .product-price .old-price { text-decoration: line-through; color: var(--text-light); font-size: 16px; font-weight: 400; margin-left: 8px; }
+        .add-to-cart { width: 100%; padding: 12px; background: var(--primary); color: var(--white); border: none; border-radius: 5px; cursor: pointer; font-weight: 600; transition: var(--transition); }
+        .add-to-cart:hover { background: var(--accent); }
+
+        /* Catalog Layout */
+        .catalog-section { background: var(--bg); }
+        .catalog-layout { display: grid; grid-template-columns: 280px 1fr; gap: 30px; }
+        .filters { background: var(--white); border-radius: 10px; padding: 25px; box-shadow: var(--shadow); height: fit-content; position: sticky; top: 100px; }
+        .filter-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid var(--bg-dark); }
+        .filter-toggle { display: none; background: none; border: none; cursor: pointer; }
+        .filter-group { margin-bottom: 25px; }
+        .filter-group h4 { font-size: 16px; margin-bottom: 12px; color: var(--primary); }
+        .filter-option { display: flex; align-items: center; gap: 10px; padding: 8px 0; cursor: pointer; }
+        .filter-option input { accent-color: var(--accent); }
+        .price-range { display: flex; flex-direction: column; gap: 10px; }
+        .price-inputs { display: flex; align-items: center; gap: 10px; }
+        .price-inputs input { width: 100%; padding: 8px; border: 1px solid var(--bg-dark); border-radius: 5px; }
+        .price-inputs span { color: var(--text-light); }
+        input[type="range"] { width: 100%; accent-color: var(--accent); }
+        .catalog-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 15px; }
+        .results-count { color: var(--text-light); }
+        .sort-options { display: flex; align-items: center; gap: 10px; }
+        .sort-options select { padding: 8px 15px; border: 1px solid var(--bg-dark); border-radius: 5px; background: var(--white); }
+        .clear-filters { width: 100%; padding: 10px; background: var(--bg); border: 1px solid var(--bg-dark); border-radius: 5px; cursor: pointer; transition: var(--transition); }
+        .clear-filters:hover { background: var(--bg-dark); }
+
+        /* Page Header */
+        .page-header { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); color: var(--white); padding: 60px 20px; text-align: center; }
+        .page-header h1 { font-size: 42px; margin-bottom: 10px; }
+        .page-header p { font-size: 18px; opacity: 0.9; }
+
+        /* Cart */
+        .cart-section { background: var(--bg); }
+        .cart-layout { display: grid; grid-template-columns: 1fr 350px; gap: 30px; }
+        .cart-items { display: flex; flex-direction: column; gap: 20px; }
+        .cart-item { background: var(--white); border-radius: 10px; padding: 20px; display: flex; gap: 20px; box-shadow: var(--shadow); }
+        .cart-item-img { width: 120px; height: 120px; background: linear-gradient(135deg, var(--secondary) 0%, var(--bg-dark) 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 40px; flex-shrink: 0; overflow: hidden; }
+        .cart-item-img img { width: 100%; height: 100%; object-fit: cover; }
+        .cart-item-details { flex: 1; }
+        .cart-item-name { font-size: 18px; font-weight: 600; color: var(--primary); margin-bottom: 5px; }
+        .cart-item-price { color: var(--accent); font-weight: 700; font-size: 20px; }
+        .cart-item-qty { display: flex; align-items: center; gap: 15px; margin-top: 15px; }
+        .qty-btn { width: 35px; height: 35px; border: 1px solid var(--bg-dark); background: var(--white); border-radius: 5px; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; transition: var(--transition); }
+        .qty-btn:hover { background: var(--bg); }
+        .remove-item { color: var(--accent); background: none; border: none; cursor: pointer; font-size: 14px; margin-left: auto; }
+        .cart-summary { background: var(--white); border-radius: 10px; padding: 25px; box-shadow: var(--shadow); height: fit-content; position: sticky; top: 100px; }
+        .cart-summary h3 { font-size: 22px; margin-bottom: 20px; color: var(--primary); }
+        .summary-row { display: flex; justify-content: space-between; padding: 10px 0; }
+        .summary-divider { height: 1px; background: var(--bg-dark); margin: 10px 0; }
+        .summary-row.total { font-size: 20px; font-weight: 700; color: var(--primary); }
+        .btn-full { width: 100%; text-align: center; margin-top: 20px; }
+        .continue-shopping { display: block; text-align: center; margin-top: 15px; color: var(--text-light); transition: var(--transition); }
+        .continue-shopping:hover { color: var(--accent); }
+        .empty-cart { text-align: center; padding: 60px 20px; background: var(--white); border-radius: 10px; box-shadow: var(--shadow); }
+        .empty-cart p { font-size: 18px; color: var(--text-light); margin-bottom: 20px; }
+
+        /* Checkout */
+        .checkout-section { background: var(--bg); }
+        .checkout-layout { display: grid; grid-template-columns: 1fr 350px; gap: 30px; }
+        .checkout-form { background: var(--white); border-radius: 10px; padding: 30px; box-shadow: var(--shadow); }
+        .form-section { margin-bottom: 30px; }
+        .form-section h3 { font-size: 20px; margin-bottom: 20px; color: var(--primary); padding-bottom: 10px; border-bottom: 1px solid var(--bg-dark); }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 500; color: var(--text); }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 12px 15px; border: 1px solid var(--bg-dark); border-radius: 5px; font-size: 16px; transition: var(--transition); }
+        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(184, 92, 56, 0.1); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .order-summary { background: var(--white); border-radius: 10px; padding: 25px; box-shadow: var(--shadow); height: fit-content; position: sticky; top: 100px; }
+        .order-summary h3 { font-size: 22px; margin-bottom: 20px; color: var(--primary); }
+        .order-item { display: flex; justify-content: space-between; padding: 8px 0; font-size: 14px; }
+        .order-item-name { display: flex; align-items: center; gap: 10px; }
+        .order-item-qty { background: var(--bg); padding: 2px 8px; border-radius: 3px; font-size: 12px; }
+
+        /* About */
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+        .about-text h2 { font-size: 32px; color: var(--primary); margin-bottom: 20px; }
+        .about-text p { color: var(--text-light); margin-bottom: 15px; line-height: 1.8; }
+        .about-image { height: 400px; background: linear-gradient(135deg, var(--secondary) 0%, var(--gold) 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 80px; }
+        .values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .value-card { background: var(--white); padding: 30px; border-radius: 10px; box-shadow: var(--shadow); text-align: center; transition: var(--transition); }
+        .value-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+        .value-card h3 { color: var(--primary); margin: 15px 0 10px; }
+        .value-card p { color: var(--text-light); }
+        .value-icon { font-size: 50px; }
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; }
+        .team-card { text-align: center; }
+        .team-photo { height: 250px; background: linear-gradient(135deg, var(--secondary) 0%, var(--gold) 100%); border-radius: 10px; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; font-size: 60px; }
+        .team-card h3 { color: var(--primary); margin-bottom: 5px; }
+        .team-card p { color: var(--text-light); font-size: 14px; }
+
+        /* Contact */
+        .contact-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 50px; }
+        .contact-info h2 { font-size: 28px; color: var(--primary); margin-bottom: 30px; }
+        .info-item { display: flex; gap: 15px; margin-bottom: 25px; }
+        .info-icon { width: 50px; height: 50px; background: var(--secondary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
+        .info-item h3 { font-size: 18px; color: var(--primary); margin-bottom: 5px; }
+        .info-item p { color: var(--text-light); }
+        .contact-form { background: var(--white); padding: 30px; border-radius: 10px; box-shadow: var(--shadow); }
+        .contact-form h2 { font-size: 28px; color: var(--primary); margin-bottom: 25px; }
+        .contact-form .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+        /* Features Bar */
+        .features-bar { background: var(--white); padding: 40px 0; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; text-align: center; }
+        .feature-item { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+        .feature-icon { font-size: 40px; }
+        .feature-item h3 { font-size: 16px; color: var(--primary); }
+        .feature-item p { color: var(--text-light); font-size: 14px; }
+
+        /* Footer */
+        .footer { background: var(--primary); color: var(--white); padding: 60px 0 20px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-col h4 { font-size: 18px; margin-bottom: 20px; position: relative; padding-bottom: 10px; }
+        .footer-col h4::after { content: ''; position: absolute; bottom: 0; left: 0; width: 40px; height: 2px; background: var(--accent); }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col ul li a { color: var(--secondary); transition: var(--transition); }
+        .footer-col ul li a:hover { color: var(--white); padding-left: 5px; }
+        .footer-col p { color: var(--secondary); line-height: 1.8; }
+        .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid var(--primary-light); color: var(--secondary); font-size: 14px; }
+        .social-links { display: flex; gap: 15px; margin-top: 15px; }
+        .social-links a { width: 40px; height: 40px; background: var(--primary-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: var(--transition); }
+        .social-links a:hover { background: var(--accent); transform: translateY(-3px); }
+
+        /* Lightbox */
+        .lightbox { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.9); z-index: 2000; align-items: center; justify-content: center; }
+        .lightbox.active { display: flex; }
+        .lightbox-content { display: flex; gap: 40px; max-width: 900px; width: 90%; background: var(--white); border-radius: 10px; overflow: hidden; }
+        .lightbox-image { width: 450px; height: 450px; background: linear-gradient(135deg, var(--secondary) 0%, var(--bg-dark) 100%); display: flex; align-items: center; justify-content: center; font-size: 100px; flex-shrink: 0; overflow: hidden; }
+        .lightbox-image img { width: 100%; height: 100%; object-fit: cover; }
+        .lightbox-info { padding: 40px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+        .lightbox-title { font-size: 28px; color: var(--primary); margin-bottom: 10px; }
+        .lightbox-price { font-size: 26px; color: var(--accent); font-weight: 700; margin-bottom: 20px; }
+        .lightbox-description { color: var(--text-light); line-height: 1.8; margin-bottom: 25px; }
+        .lightbox-close { position: absolute; top: 20px; right: 20px; background: var(--white); border: none; width: 40px; height: 40px; border-radius: 50%; font-size: 24px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition); }
+        .lightbox-close:hover { background: var(--accent); color: var(--white); }
+
+        /* Pages */
+        .page { display: none; }
+        .page.active { display: block; }
+
+        /* Toast */
+        .toast { position: fixed; bottom: 30px; right: 30px; background: var(--primary); color: var(--white); padding: 15px 25px; border-radius: 8px; box-shadow: var(--shadow-hover); transform: translateY(100px); opacity: 0; transition: var(--transition); z-index: 3000; }
+        .toast.show { transform: translateY(0); opacity: 1; }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .catalog-layout, .cart-layout, .checkout-layout { grid-template-columns: 1fr; }
+            .filters { position: static; }
+            .filter-toggle { display: block; }
+            .filter-content { display: none; }
+            .filter-content.active { display: block; }
+            .about-grid, .contact-grid { grid-template-columns: 1fr; }
+            .lightbox-content { flex-direction: column; }
+            .lightbox-image { width: 100%; height: 300px; }
+        }
+        @media (max-width: 768px) {
+            .nav-toggle { display: flex; }
+            .nav-menu { position: fixed; top: 0; right: -100%; width: 280px; height: 100vh; background: var(--white); flex-direction: column; padding: 80px 30px 30px; box-shadow: var(--shadow-hover); transition: var(--transition); z-index: 999; }
+            .nav-menu.active { right: 0; }
+            .hero h1 { font-size: 32px; }
+            .hero p { font-size: 16px; }
+            .section { padding: 50px 0; }
+            .section-title { font-size: 28px; }
+            .product-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+            .form-row { grid-template-columns: 1fr; }
+            .cart-item { flex-direction: column; }
+            .cart-item-img { width: 100%; height: 150px; }
+        }
+        @media (max-width: 480px) {
+            .hero { padding: 60px 20px; }
+            .hero h1 { font-size: 26px; }
+            .category-grid { grid-template-columns: repeat(2, 1fr); }
+            .product-grid { grid-template-columns: 1fr; }
+            .top-bar-content { flex-direction: column; align-items: center; gap: 5px; }
+        }
+
+        /* Show menu button on desktop */
+        @media (min-width: 769px) {
+            .menu-btn { display: block; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar-content">
+            <span>🚚 Free Delivery All Over Pakistan</span>
+            <span>🛍️ Flat 5% OFF On 100% Advance Payment</span>
+            <span>💴 Cash on Delivery Available</span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="header-left">
+                <button class="menu-btn" onclick="toggleDrawer()" aria-label="Menu">&#9776;</button>
+                <a href="#" class="logo" onclick="showPage('home')">ADNAN WOOD <span>STORE</span></a>
+            </div>
+            <nav class="nav">
+                <button class="nav-toggle" onclick="toggleNav()" aria-label="Toggle navigation">
+                    <span></span><span></span><span></span>
+                </button>
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="#" onclick="showPage('home')" class="active" data-page="home">Home</a></li>
+                    <li><a href="#" onclick="showPage('catalog')" data-page="catalog">Catalog</a></li>
+                    <li><a href="#" onclick="showPage('about')" data-page="about">About</a></li>
+                    <li><a href="#" onclick="showPage('contact')" data-page="contact">Contact</a></li>
+                    <li><a href="#" onclick="showPage('cart')" class="cart-link" data-page="cart">
+                        🛒 <span class="cart-count" id="cart-count">0</span>
+                    </a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Slide Drawer -->
+    <div class="drawer-overlay" id="drawer-overlay" onclick="toggleDrawer()"></div>
+    <div class="slide-drawer" id="slide-drawer">
+        <div class="drawer-header">
+            <h3>ADNAN WOOD STORE</h3>
+            <button class="drawer-close" onclick="toggleDrawer()">&times;</button>
+        </div>
+        <div class="drawer-user">
+            <div class="drawer-user-icon">👤</div>
+            <p class="drawer-user-name">Guest User</p>
+            <p>Sign in to access your account</p>
+        </div>
+        <nav class="drawer-nav">
+            <a href="#" onclick="showPage('home'); toggleDrawer();" class="active" data-drawer="home">
+                <span class="drawer-nav-icon">🏠</span> Home
+            </a>
+            <a href="#" onclick="showPage('catalog'); toggleDrawer();" data-drawer="catalog">
+                <span class="drawer-nav-icon">📦</span> Catalog
+            </a>
+            <a href="#" onclick="showPage('cart'); toggleDrawer();" data-drawer="cart">
+                <span class="drawer-nav-icon">🛒</span> Shopping Cart
+            </a>
+            <div class="drawer-divider"></div>
+            <a href="#" onclick="showPage('signin'); toggleDrawer();" data-drawer="signin">
+                <span class="drawer-nav-icon">🔑</span> Sign In
+            </a>
+            <a href="#" onclick="showPage('signup'); toggleDrawer();" data-drawer="signup">
+                <span class="drawer-nav-icon">📝</span> Sign Up
+            </a>
+            <div class="drawer-divider"></div>
+            <a href="#" onclick="showPage('settings'); toggleDrawer();" data-drawer="settings">
+                <span class="drawer-nav-icon">⚙️</span> Settings
+            </a>
+            <a href="#" onclick="showPage('help'); toggleDrawer();" data-drawer="help">
+                <span class="drawer-nav-icon">❓</span> Help & Support
+            </a>
+            <a href="#" onclick="showPage('privacy'); toggleDrawer();" data-drawer="privacy">
+                <span class="drawer-nav-icon">🔒</span> Privacy Policy
+            </a>
+            <a href="#" onclick="showPage('about'); toggleDrawer();" data-drawer="about">
+                <span class="drawer-nav-icon">ℹ️</span> About Us
+            </a>
+            <a href="#" onclick="showPage('contact'); toggleDrawer();" data-drawer="contact">
+                <span class="drawer-nav-icon">📞</span> Contact
+            </a>
+        </nav>
+        <div class="drawer-footer">
+            <p>&copy; 2026 ADNAN WOOD STORE</p>
+        </div>
+    </div>
+
+    <!-- HOME PAGE -->
+    <div id="page-home" class="page active">
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Premium Wooden Furniture for Your Home</h1>
+                <p>Discover our curated collection of exquisite furniture pieces designed to elevate your living spaces</p>
+                <a href="#" class="btn btn-secondary" onclick="showPage('catalog')">Shop Collection</a>
+            </div>
+        </section>
+
+        <!-- Features Bar -->
+        <section class="features-bar">
+            <div class="container">
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon">🚚</div>
+                        <h3>Free Delivery</h3>
+                        <p>All over Pakistan</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🛡️</div>
+                        <h3>1 Year Warranty</h3>
+                        <p>Quality guaranteed</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🌿</div>
+                        <h3>Sustainable Wood</h3>
+                        <p>Eco-friendly sourcing</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">💬</div>
+                        <h3>Expert Support</h3>
+                        <p>Design consultation</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section class="section categories">
+            <div class="container">
+                <h2 class="section-title">Our Categories</h2>
+                <p class="section-subtitle">Explore our wide range of wooden furniture</p>
+                <div class="category-grid" id="home-categories"></div>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Featured Products</h2>
+                <p class="section-subtitle">Our best-selling furniture pieces</p>
+                <div class="product-grid" id="featured-products"></div>
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="#" class="btn btn-dark" onclick="showPage('catalog')">View All Products</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Promotional Banners -->
+        <section class="section" style="background: var(--bg-dark);">
+            <div class="container">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                    <div style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); color: var(--white); padding: 40px; border-radius: 10px; display: flex; flex-direction: column; justify-content: center;">
+                        <h3 style="font-size: 28px; margin-bottom: 15px;">Wooden Shoe Rack</h3>
+                        <p style="margin-bottom: 20px; opacity: 0.9;">Premium wooden shoe racks crafted from high-quality materials at unbeatable prices.</p>
+                        <a href="#" class="btn btn-secondary" onclick="filterByCategory('shoe-rack')">Shop Now</a>
+                    </div>
+                    <div style="background: linear-gradient(135deg, var(--accent) 0%, var(--gold) 100%); color: var(--white); padding: 40px; border-radius: 10px; display: flex; flex-direction: column; justify-content: center;">
+                        <h3 style="font-size: 28px; margin-bottom: 15px;">Book Rack Collection</h3>
+                        <p style="margin-bottom: 20px; opacity: 0.9;">Stylish book racks in all sorts of designs to suit any home decor.</p>
+                        <a href="#" class="btn btn-secondary" onclick="filterByCategory('book-rack')">Shop Now</a>
+                    </div>
+                    <div style="background: linear-gradient(135deg, var(--primary-light) 0%, var(--gold) 100%); color: var(--white); padding: 40px; border-radius: 10px; display: flex; flex-direction: column; justify-content: center;">
+                        <h3 style="font-size: 28px; margin-bottom: 15px;">Kids Collection</h3>
+                        <p style="margin-bottom: 20px; opacity: 0.9;">Fun, safe, and durable kids' furniture designed for comfort and creativity.</p>
+                        <a href="#" class="btn btn-secondary" onclick="filterByCategory('kids')">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CATALOG PAGE -->
+    <div id="page-catalog" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>Our Collection</h1>
+                <p>Discover furniture that defines modern living</p>
+            </div>
+        </div>
+        <section class="section catalog-section">
+            <div class="container">
+                <div class="catalog-layout">
+                    <aside class="filters">
+                        <div class="filter-header">
+                            <h3>Filters</h3>
+                            <button class="filter-toggle" onclick="toggleFilters()">☰</button>
+                        </div>
+                        <div class="filter-content" id="filter-content">
+                            <div class="filter-group">
+                                <h4>Category</h4>
+                                <div id="category-filters"></div>
+                            </div>
+                            <div class="filter-group">
+                                <h4>Price Range</h4>
+                                <div class="price-range">
+                                    <div class="price-inputs">
+                                        <input type="number" id="min-price" placeholder="Min" value="0" min="0">
+                                        <span>-</span>
+                                        <input type="number" id="max-price" placeholder="Max" value="150000" min="0">
+                                    </div>
+                                    <input type="range" id="price-slider" min="0" max="150000" value="150000" step="1000">
+                                </div>
+                            </div>
+                            <div class="filter-group">
+                                <h4>Style</h4>
+                                <div id="style-filters"></div>
+                            </div>
+                            <button class="clear-filters" onclick="clearFilters()">Clear All Filters</button>
+                        </div>
+                    </aside>
+                    <div>
+                        <div class="catalog-header">
+                            <p class="results-count">Showing <span id="product-count">0</span> products</p>
+                            <div class="sort-options">
+                                <label for="sort-select">Sort by:</label>
+                                <select id="sort-select" onchange="sortProducts()">
+                                    <option value="featured">Featured</option>
+                                    <option value="price-asc">Price: Low to High</option>
+                                    <option value="price-desc">Price: High to Low</option>
+                                    <option value="name-asc">Name: A-Z</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="product-grid" id="catalog-products"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CART PAGE -->
+    <div id="page-cart" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>Shopping Cart</h1>
+            </div>
+        </div>
+        <section class="section cart-section">
+            <div class="container">
+                <div class="cart-layout">
+                    <div class="cart-items" id="cart-items"></div>
+                    <aside class="cart-summary" id="cart-summary" style="display: none;">
+                        <h3>Order Summary</h3>
+                        <div class="summary-row"><span>Subtotal</span><span id="subtotal">Rs. 0</span></div>
+                        <div class="summary-row"><span>Shipping</span><span id="shipping">Free</span></div>
+                        <div class="summary-divider"></div>
+                        <div class="summary-row total"><span>Total</span><span id="total">Rs. 0</span></div>
+                        <a href="#" class="btn btn-primary btn-full" onclick="showPage('checkout')">Proceed to Checkout</a>
+                        <a href="#" class="continue-shopping" onclick="showPage('catalog')">Continue Shopping</a>
+                    </aside>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CHECKOUT PAGE -->
+    <div id="page-checkout" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>Checkout</h1>
+            </div>
+        </div>
+        <section class="section checkout-section">
+            <div class="container">
+                <div class="checkout-layout">
+                    <form class="checkout-form" id="checkout-form" onsubmit="handleCheckout(event)">
+                        <div class="form-section">
+                            <h3>Contact Information</h3>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone</label>
+                                <input type="tel" id="phone" required placeholder="+92 3XX XXXXXXX">
+                            </div>
+                        </div>
+                        <div class="form-section">
+                            <h3>Shipping Address</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="firstName">First Name</label>
+                                    <input type="text" id="firstName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastName">Last Name</label>
+                                    <input type="text" id="lastName" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="address">Address</label>
+                                <input type="text" id="address" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="city">City</label>
+                                    <input type="text" id="city" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="zip">ZIP Code</label>
+                                    <input type="text" id="zip" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-section">
+                            <h3>Payment Method</h3>
+                            <div class="form-group">
+                                <label>
+                                    <input type="radio" name="payment" value="cod" checked style="width: auto; margin-right: 10px;">
+                                    Cash on Delivery
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <input type="radio" name="payment" value="advance" style="width: auto; margin-right: 10px;">
+                                    100% Advance Payment (5% OFF)
+                                </label>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Complete Order</button>
+                    </form>
+                    <aside class="order-summary">
+                        <h3>Order Summary</h3>
+                        <div id="order-items"></div>
+                        <div class="summary-divider"></div>
+                        <div class="summary-row"><span>Subtotal</span><span id="checkout-subtotal">Rs. 0</span></div>
+                        <div class="summary-row"><span>Shipping</span><span id="checkout-shipping">Free</span></div>
+                        <div class="summary-row"><span>Discount</span><span id="checkout-discount">Rs. 0</span></div>
+                        <div class="summary-divider"></div>
+                        <div class="summary-row total"><span>Total</span><span id="checkout-total">Rs. 0</span></div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="page-about" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>About ADNAN WOOD STORE</h1>
+                <p>Pakistan's Leading Home Furniture Store</p>
+            </div>
+        </div>
+        <section class="section">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-text">
+                        <h2>Our Story</h2>
+                        <p>ADNAN WOOD STORE is Pakistan's premier destination for high-quality wooden furniture. We take pride in crafting beautiful, durable pieces that transform houses into homes.</p>
+                        <p>Our skilled artisans use premium wood and time-honored techniques to create furniture that combines traditional craftsmanship with modern design. Every piece is carefully crafted to meet our exacting standards.</p>
+                        <p>From shoe racks to dining tables, bedroom sets to kids furniture, we offer a comprehensive range of products designed to elevate every corner of your home.</p>
+                    </div>
+                    <div class="about-image">🪑</div>
+                </div>
+            </div>
+        </section>
+        <section class="section" style="background: var(--bg-dark);">
+            <div class="container">
+                <h2 class="section-title">Why Choose Us</h2>
+                <div class="values-grid">
+                    <div class="value-card">
+                        <div class="value-icon">🏆</div>
+                        <h3>Premium Quality</h3>
+                        <p>High-grade wood and materials for furniture that lasts generations</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">🚚</div>
+                        <h3>Free Delivery</h3>
+                        <p>Free shipping all over Pakistan on all orders</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">💰</div>
+                        <h3>Best Prices</h3>
+                        <p>Competitive pricing with 5% discount on advance payments</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">🛡️</div>
+                        <h3>Warranty</h3>
+                        <p>1 year warranty on all furniture pieces for peace of mind</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="page-contact" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>Get in Touch</h1>
+                <p>We'd love to hear from you</p>
+            </div>
+        </div>
+        <section class="section">
+            <div class="container">
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h2>Contact Information</h2>
+                        <div class="info-item">
+                            <div class="info-icon">📍</div>
+                            <div>
+                                <h3>Visit Us</h3>
+                                <p>Bank Stop Ashina Road<br>Sulman Park Street no 2<br>Lahore, Pakistan</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">📞</div>
+                            <div>
+                                <h3>Call Us</h3>
+                                <p>+92 327 2996 485</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">📧</div>
+                            <div>
+                                <h3>Email Us</h3>
+                                <p>adnanwoodstore@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">🕐</div>
+                            <div>
+                                <h3>Hours</h3>
+                                <p>Mon - Sat: 11:00 AM - 8:00 PM<br>Sunday: Closed</p>
+                            </div>
+                        </div>
+                    </div>
+                    <form class="contact-form" onsubmit="handleContact(event)">
+                        <h2>Send Us a Message</h2>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contact-name">Name</label>
+                                <input type="text" id="contact-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-email">Email</label>
+                                <input type="email" id="contact-email" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-subject">Subject</label>
+                            <input type="text" id="contact-subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-message">Message</label>
+                            <textarea id="contact-message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- SIGN IN PAGE -->
+    <div id="page-signin" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>Sign In</h1>
+                <p>Access your account</p>
+            </div>
+        </div>
+        <section class="section">
+            <div class="container">
+                <div style="max-width: 450px; margin: 0 auto;">
+                    <form class="contact-form" onsubmit="handleSignIn(event)">
+                        <h2 style="text-align: center;">Welcome Back</h2>
+                        <div class="form-group">
+                            <label for="signin-email">Email</label>
+                            <input type="email" id="signin-email" required placeholder="your@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="signin-password">Password</label>
+                            <input type="password" id="signin-password" required placeholder="Enter your password">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+                        <p style="text-align: center; margin-top: 20px; color: var(--text-light);">
+                            Don't have an account? <a href="#" onclick="showPage('signup')" style="color: var(--accent); font-weight: 600;">Sign Up</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- SIGN UP PAGE -->
+    <div id="page-signup" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>Create Account</h1>
+                <p>Join ADNAN WOOD STORE</p>
+            </div>
+        </div>
+        <section class="section">
+            <div class="container">
+                <div style="max-width: 450px; margin: 0 auto;">
+                    <form class="contact-form" onsubmit="handleSignUp(event)">
+                        <h2 style="text-align: center;">Get Started</h2>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="signup-first">First Name</label>
+                                <input type="text" id="signup-first" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="signup-last">Last Name</label>
+                                <input type="text" id="signup-last" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-email">Email</label>
+                            <input type="email" id="signup-email" required placeholder="your@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-phone">Phone</label>
+                            <input type="tel" id="signup-phone" required placeholder="+92 3XX XXXXXXX">
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-password">Password</label>
+                            <input type="password" id="signup-password" required placeholder="Min 6 characters" minlength="6">
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-confirm">Confirm Password</label>
+                            <input type="password" id="signup-confirm" required placeholder="Re-enter password">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+                        <p style="text-align: center; margin-top: 20px; color: var(--text-light);">
+                            Already have an account? <a href="#" onclick="showPage('signin')" style="color: var(--accent); font-weight: 600;">Sign In</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- SETTINGS PAGE -->
+    <div id="page-settings" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>Settings</h1>
+                <p>Manage your preferences</p>
+            </div>
+        </div>
+        <section class="section">
+            <div class="container">
+                <div style="max-width: 600px; margin: 0 auto;">
+                    <div class="contact-form">
+                        <h2>Preferences</h2>
+                        <div class="form-group">
+                            <label>Language</label>
+                            <select style="width: 100%; padding: 12px 15px; border: 1px solid var(--bg-dark); border-radius: 5px; font-size: 16px;">
+                                <option>English</option>
+                                <option>Urdu</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Currency</label>
+                            <select style="width: 100%; padding: 12px 15px; border: 1px solid var(--bg-dark); border-radius: 5px; font-size: 16px;">
+                                <option>PKR (Rs.)</option>
+                                <option>USD ($)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                                <input type="checkbox" checked style="width: auto;"> Email Notifications
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                                <input type="checkbox" checked style="width: auto;"> Order Updates
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                                <input type="checkbox" style="width: auto;"> Promotional Offers
+                            </label>
+                        </div>
+                        <button class="btn btn-primary" onclick="showToast('Settings saved!')">Save Settings</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- HELP PAGE -->
+    <div id="page-help" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>Help & Support</h1>
+                <p>How can we help you?</p>
+            </div>
+        </div>
+        <section class="section">
+            <div class="container">
+                <div style="max-width: 700px; margin: 0 auto;">
+                    <div class="contact-form" style="margin-bottom: 30px;">
+                        <h2>Frequently Asked Questions</h2>
+                        <details style="padding: 15px 0; border-bottom: 1px solid var(--bg-dark); cursor: pointer;">
+                            <summary style="font-weight: 600; color: var(--primary); font-size: 16px;">How do I place an order?</summary>
+                            <p style="color: var(--text-light); margin-top: 10px; line-height: 1.8;">Browse our catalog, add items to your cart, and proceed to checkout. You can pay via Cash on Delivery or advance payment.</p>
+                        </details>
+                        <details style="padding: 15px 0; border-bottom: 1px solid var(--bg-dark); cursor: pointer;">
+                            <summary style="font-weight: 600; color: var(--primary); font-size: 16px;">Do you offer free delivery?</summary>
+                            <p style="color: var(--text-light); margin-top: 10px; line-height: 1.8;">Yes! We offer free delivery all over Pakistan on all orders.</p>
+                        </details>
+                        <details style="padding: 15px 0; border-bottom: 1px solid var(--bg-dark); cursor: pointer;">
+                            <summary style="font-weight: 600; color: var(--primary); font-size: 16px;">What is your return policy?</summary>
+                            <p style="color: var(--text-light); margin-top: 10px; line-height: 1.8;">We offer a 7-day return policy on all products. Items must be in original condition.</p>
+                        </details>
+                        <details style="padding: 15px 0; border-bottom: 1px solid var(--bg-dark); cursor: pointer;">
+                            <summary style="font-weight: 600; color: var(--primary); font-size: 16px;">How can I track my order?</summary>
+                            <p style="color: var(--text-light); margin-top: 10px; line-height: 1.8;">Once your order is shipped, you'll receive a tracking number via email and SMS.</p>
+                        </details>
+                        <details style="padding: 15px 0; border-bottom: 1px solid var(--bg-dark); cursor: pointer;">
+                            <summary style="font-weight: 600; color: var(--primary); font-size: 16px;">Do you offer custom furniture?</summary>
+                            <p style="color: var(--text-light); margin-top: 10px; line-height: 1.8;">Yes! Contact us with your requirements and we'll create a custom piece for you.</p>
+                        </details>
+                    </div>
+                    <div style="text-align: center;">
+                        <p style="color: var(--text-light); margin-bottom: 15px;">Still need help?</p>
+                        <a href="#" onclick="showPage('contact')" class="btn btn-primary">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PRIVACY PAGE -->
+    <div id="page-privacy" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>Privacy Policy</h1>
+                <p>Last updated: January 2026</p>
+            </div>
+        </div>
+        <section class="section">
+            <div class="container">
+                <div style="max-width: 700px; margin: 0 auto;">
+                    <div class="contact-form">
+                        <h2>Your Privacy Matters</h2>
+                        <p style="color: var(--text-light); line-height: 1.8; margin-bottom: 20px;">ADNAN WOOD STORE is committed to protecting your personal information. This policy explains how we collect, use, and safeguard your data.</p>
+                        <h3 style="color: var(--primary); margin: 25px 0 10px;">Information We Collect</h3>
+                        <p style="color: var(--text-light); line-height: 1.8; margin-bottom: 15px;">We collect information you provide during registration, ordering, and contacting us. This includes your name, email, phone number, shipping address, and payment details.</p>
+                        <h3 style="color: var(--primary); margin: 25px 0 10px;">How We Use Your Information</h3>
+                        <ul style="color: var(--text-light); line-height: 2; margin-bottom: 15px; padding-left: 20px;">
+                            <li>Process and deliver your orders</li>
+                            <li>Send order confirmations and updates</li>
+                            <li>Respond to your inquiries and support requests</li>
+                            <li>Improve our products and services</li>
+                            <li>Send promotional offers (with your consent)</li>
+                        </ul>
+                        <h3 style="color: var(--primary); margin: 25px 0 10px;">Data Security</h3>
+                        <p style="color: var(--text-light); line-height: 1.8; margin-bottom: 15px;">We implement industry-standard security measures to protect your personal information. Your payment data is encrypted and never stored on our servers.</p>
+                        <h3 style="color: var(--primary); margin: 25px 0 10px;">Third-Party Sharing</h3>
+                        <p style="color: var(--text-light); line-height: 1.8; margin-bottom: 15px;">We do not sell or share your personal information with third parties except for delivery partners and payment processors necessary to fulfill your orders.</p>
+                        <h3 style="color: var(--primary); margin: 25px 0 10px;">Contact Us</h3>
+                        <p style="color: var(--text-light); line-height: 1.8;">If you have questions about this privacy policy, contact us at <strong>adnanwoodstore@gmail.com</strong> or call <strong>+92 327 2996 485</strong>.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+        <div class="lightbox-content">
+            <div class="lightbox-image" id="lightbox-image"></div>
+            <div class="lightbox-info">
+                <h3 class="lightbox-title" id="lightbox-title"></h3>
+                <p class="lightbox-price" id="lightbox-price"></p>
+                <p class="lightbox-description" id="lightbox-desc"></p>
+                <button class="btn btn-primary" id="lightbox-add-cart">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>ADNAN WOOD STORE</h4>
+                    <p>Pakistan's leading home furniture store where style meets comfort and quality.</p>
+                    <div class="social-links">
+                        <a href="#">f</a>
+                        <a href="#">📷</a>
+                        <a href="#">▶</a>
+                        <a href="#">♪</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#" onclick="showPage('home')">Home</a></li>
+                        <li><a href="#" onclick="showPage('catalog')">Catalog</a></li>
+                        <li><a href="#" onclick="showPage('about')">About Us</a></li>
+                        <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="#" onclick="filterByCategory('shoe-rack')">Shoe Rack</a></li>
+                        <li><a href="#" onclick="filterByCategory('dining-table')">Dining Table</a></li>
+                        <li><a href="#" onclick="filterByCategory('study-table')">Study Table</a></li>
+                        <li><a href="#" onclick="filterByCategory('coffee-table')">Coffee Table</a></li>
+                        <li><a href="#" onclick="filterByCategory('bedroom')">Bedroom Furniture</a></li>
+                        <li><a href="#" onclick="filterByCategory('kids')">Kids Furniture</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li>📧 adnanwoodstore@gmail.com</li>
+                        <li>📞 +92 327 2996 485</li>
+                        <li>📍 Lahore, Pakistan</li>
+                        <li>🕐 Mon-Sat 11AM - 8PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ADNAN WOOD STORE. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Product Data
+        const products = [
+            { id: 1, name: "Premium Wooden Shoe Rack", category: "shoe-rack", style: "modern", price: 12500, oldPrice: 15000, emoji: "👞", badge: "Best Seller", description: "Crafted from high-quality Sheesham wood, this premium shoe rack features multiple tiers to organize your footwear collection. Perfect for entryways and hallways." },
+            { id: 2, name: "Modern Coffee Table", category: "coffee-table", style: "modern", price: 18500, oldPrice: 22000, emoji: "☕", image: "images/coffee-table.jpg", badge: "Sale", description: "Elegant coffee table with clean lines and a rich walnut finish. Features a spacious top and lower shelf for storage." },
+            { id: 3, name: "6-Seater Dining Table", category: "dining-table", style: "traditional", price: 65000, oldPrice: 75000, emoji: "🍽️", image: "images/dining-table.webp", badge: "Popular", description: "Solid wood dining table that seats 6 comfortably. Features beautiful grain patterns and a durable finish." },
+            { id: 4, name: "Study Table with Drawers", category: "study-table", style: "modern", price: 15000, oldPrice: null, emoji: "📚", image: "images/study-table.webp", badge: null, description: "Functional study table with built-in drawers for storage. Perfect for home office or student room." },
+            { id: 5, name: "Wooden Book Rack", category: "book-rack", style: "industrial", price: 14000, oldPrice: 16500, emoji: "📖", image: "images/book-rack.webp", badge: "Sale", description: "Stylish book rack with multiple shelves. Made from premium wood with a rustic finish." },
+            { id: 6, name: "Double Bed with Storage", category: "bedroom", style: "traditional", price: 55000, oldPrice: 62000, emoji: "🛏️", image: "images/bedroom.webp", badge: "Best Seller", description: "Spacious double bed with built-in storage drawers. Crafted from solid wood for lasting durability." },
+            { id: 7, name: "Kids Study Table", category: "kids", style: "modern", price: 8500, oldPrice: null, emoji: "🎨", image: "images/kids-furniture.jpg", badge: null, description: "Colorful and ergonomic study table designed specifically for kids. Adjustable height feature included." },
+            { id: 8, name: "Nesting Tables Set", category: "side-table", style: "scandinavian", price: 11000, oldPrice: 13000, emoji: "🪑", image: "images/side-table.webp", badge: "New", description: "Set of 3 nesting tables in varying sizes. Perfect for small spaces and versatile styling." },
+            { id: 9, name: "TV Console Unit", category: "tv-console", style: "modern", price: 22000, oldPrice: 25000, emoji: "📺", badge: null, description: "Modern TV console with cable management and ample storage. Fits TVs up to 55 inches." },
+            { id: 10, name: "Rocking Chair", category: "chair", style: "traditional", price: 16500, oldPrice: null, emoji: "🪑", badge: null, description: "Classic wooden rocking chair with ergonomic design. Perfect for reading corners and nurseries." },
+            { id: 11, name: "Kids Bunk Bed", category: "kids", style: "modern", price: 45000, oldPrice: 52000, emoji: "🛌", image: "images/kids-furniture.jpg", badge: "Sale", description: "Sturdy and safe bunk bed for kids. Features guard rails and a built-in ladder." },
+            { id: 12, name: "Wall Mounted Shelves", category: "shelves", style: "minimalist", price: 7500, oldPrice: null, emoji: "📦", badge: null, description: "Set of 3 floating shelves in different sizes. Easy to install and perfect for displaying decor." },
+            { id: 13, name: "Ottoman Stool", category: "ottoman", style: "modern", price: 6500, oldPrice: 8000, emoji: "💺", badge: null, description: "Versatile ottoman stool with hidden storage. Upholstered top with wooden legs." },
+            { id: 14, name: "Dressing Table with Mirror", category: "bedroom", style: "traditional", price: 28000, oldPrice: 32000, emoji: "🪞", image: "images/bedroom.webp", badge: "Popular", description: "Elegant dressing table with a large mirror and multiple drawers for cosmetics and accessories." },
+            { id: 15, name: "Kids Cupboard", category: "kids", style: "modern", price: 18000, oldPrice: null, emoji: "🗄️", image: "images/kids-furniture.jpg", badge: null, description: "Colorful wardrobe designed for kids rooms. Features hanging space and shelves." },
+            { id: 16, name: "Side Table", category: "side-table", style: "scandinavian", price: 5500, oldPrice: 6500, emoji: "🛋️", image: "images/side-table.webp", badge: null, description: "Minimalist side table perfect for living rooms and bedrooms. Solid wood construction." },
+            { id: 25, name: "Round Wooden Side Table", category: "side-table", style: "modern", price: 10000, oldPrice: 13000, emoji: "🪵", image: "images/side-table.webp", badge: "Sale", description: "Elegant round side table with a smooth finish. Perfect next to sofas and armchairs." },
+            { id: 26, name: "Industrial Pipe Side Table", category: "side-table", style: "industrial", price: 12000, oldPrice: 15000, emoji: "🔧", image: "images/side-table.webp", badge: "Sale", description: "Rustic industrial-style side table with metal pipe legs and solid wood top." },
+            { id: 27, name: "C-Shape Side Table", category: "side-table", style: "modern", price: 4500, oldPrice: 5500, emoji: "📐", image: "images/side-table.webp", badge: "Sale", description: "Space-saving C-shape design that slides under your sofa. Ideal for laptops and drinks." },
+            { id: 28, name: "Marble Top Side Table", category: "side-table", style: "scandinavian", price: 12000, oldPrice: 14500, emoji: "🪨", image: "images/side-table.webp", badge: "Popular", description: "Luxurious marble top side table with wooden legs. A statement piece for any room." },
+            { id: 17, name: "Chester Drawer", category: "bedroom", style: "traditional", price: 24000, oldPrice: 28000, emoji: "🗃️", image: "images/bedroom.webp", badge: "Sale", description: "Classic chest of drawers with 5 spacious compartments. Beautiful wood grain finish." },
+            { id: 18, name: "Kids Rocking Chair", category: "kids", style: "modern", price: 4500, oldPrice: null, emoji: "🎠", image: "images/kids-furniture.jpg", badge: "New", description: "Adorable rocking chair for toddlers. Safe, sturdy, and painted with non-toxic colors." },
+            { id: 19, name: "Standing Mirror", category: "mirror", style: "modern", price: 12000, oldPrice: 14000, emoji: "🪞", image: "images/mirror.webp", badge: null, description: "Full-length standing mirror with wooden frame. Perfect for bedrooms and dressing areas." },
+            { id: 20, name: "Laptop Table", category: "study-table", style: "minimalist", price: 7000, oldPrice: null, emoji: "💻", badge: null, description: "Compact laptop table with adjustable height. Perfect for working from bed or sofa." },
+            { id: 21, name: "Wooden Wall Clock", category: "decor", style: "modern", price: 3500, oldPrice: 4000, emoji: "🕐", badge: null, description: "Elegant wooden wall clock with silent movement. Adds warmth to any room." },
+            { id: 22, name: "Key Hanger", category: "decor", style: "minimalist", price: 1500, oldPrice: null, emoji: "🔑", badge: null, description: "Stylish wall-mounted key holder with hooks. Never lose your keys again." },
+            { id: 23, name: "Sofa Cum Bed", category: "sofa", style: "modern", price: 42000, oldPrice: 48000, emoji: "🛋️", badge: "Best Seller", description: "Convertible sofa that transforms into a comfortable bed. Perfect for small apartments." },
+            { id: 24, name: "Kids Nightstand", category: "kids", style: "modern", price: 4000, oldPrice: null, emoji: "🌙", image: "images/kids-furniture.jpg", badge: null, description: "Cute bedside table for kids rooms. Features a drawer and open shelf." }
+        ];
+
+        const categories = [
+            { id: "shoe-rack", name: "Shoe Rack", emoji: "👞", image: "images/shoe-rack.webp" },
+            { id: "dining-table", name: "Dining Table", emoji: "🍽️", image: "images/dining-table.webp" },
+            { id: "study-table", name: "Study Table", emoji: "📚", image: "images/study-table.webp" },
+            { id: "coffee-table", name: "Coffee Table", emoji: "☕", image: "images/coffee-table.jpg" },
+            { id: "book-rack", name: "Book Rack", emoji: "📖", image: "images/book-rack.webp" },
+            { id: "bedroom", name: "Bedroom", emoji: "🛏️", image: "images/bedroom.webp" },
+            { id: "kids", name: "Kids Furniture", emoji: "🧸", image: "images/kids-furniture.jpg" },
+            { id: "side-table", name: "Side Table", emoji: "🪑", image: "images/side-table.webp" },
+            { id: "tv-console", name: "TV Console", emoji: "📺" },
+            { id: "chair", name: "Chairs", emoji: "💺" },
+            { id: "shelves", name: "Shelves", emoji: "📦" },
+            { id: "ottoman", name: "Ottoman Stool", emoji: "🛋️" },
+            { id: "mirror", name: "Mirror", emoji: "🪞", image: "images/mirror.webp" },
+            { id: "sofa", name: "Sofa", emoji: "🛋️" },
+            { id: "decor", name: "Decor", emoji: "🕐" }
+        ];
+
+        const styles = ["modern", "traditional", "scandinavian", "minimalist", "industrial"];
+        let cart = JSON.parse(localStorage.getItem('adnanwoodstore-cart')) || [];
+        let currentFilters = { categories: [...categories.map(c => c.id)], styles: [...styles], maxPrice: 150000 };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderHomeCategories();
+            renderFeaturedProducts();
+            renderCatalogFilters();
+            renderCatalog();
+            updateCartCount();
+            setupPriceSlider();
+        });
+
+        // Navigation
+        function showPage(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(`page-${page}`).classList.add('active');
+            document.querySelectorAll('.nav-menu a').forEach(a => a.classList.remove('active'));
+            document.querySelector(`.nav-menu a[data-page="${page}"]`)?.classList.add('active');
+            document.querySelectorAll('.drawer-nav a').forEach(a => a.classList.remove('active'));
+            document.querySelector(`.drawer-nav a[data-drawer="${page}"]`)?.classList.add('active');
+            document.getElementById('nav-menu').classList.remove('active');
+            window.scrollTo(0, 0);
+            if (page === 'cart') renderCart();
+            if (page === 'checkout') renderCheckout();
+            return false;
+        }
+
+        function toggleNav() {
+            document.getElementById('nav-menu').classList.toggle('active');
+        }
+
+        function toggleDrawer() {
+            document.getElementById('slide-drawer').classList.toggle('active');
+            document.getElementById('drawer-overlay').classList.toggle('active');
+        }
+
+        function toggleFilters() {
+            document.getElementById('filter-content').classList.toggle('active');
+        }
+
+        // Render Functions
+        function renderHomeCategories() {
+            const container = document.getElementById('home-categories');
+            container.innerHTML = categories.slice(0, 8).map(cat => `
+                <div class="category-card" onclick="filterByCategory('${cat.id}')">
+                    <div class="category-img">
+                        ${cat.image ? `<img src="${cat.image}" alt="${cat.name}">` : cat.emoji}
+                    </div>
+                    <h3>${cat.name}</h3>
+                </div>
+            `).join('');
+        }
+
+        function renderFeaturedProducts() {
+            const container = document.getElementById('featured-products');
+            const featured = products.filter(p => p.badge).slice(0, 8);
+            container.innerHTML = featured.map(p => renderProductCard(p)).join('');
+        }
+
+        function renderProductCard(product) {
+            const productImage = product.image ? `<img src="${product.image}" alt="${product.name}">` : `<span class="product-emoji">${product.emoji}</span>`;
+            return `
+                <div class="product-card">
+                    <div class="product-img" onclick="openLightbox(${product.id})">
+                        ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ''}
+                        ${productImage}
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">${categories.find(c => c.id === product.category)?.name || product.category}</div>
+                        <h3 class="product-name">${product.name}</h3>
+                        <div class="product-price">
+                            Rs. ${product.price.toLocaleString()}
+                            ${product.oldPrice ? `<span class="old-price">Rs. ${product.oldPrice.toLocaleString()}</span>` : ''}
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart(${product.id})">Add to Cart</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderCatalogFilters() {
+            const catContainer = document.getElementById('category-filters');
+            catContainer.innerHTML = categories.map(cat => `
+                <label class="filter-option">
+                    <input type="checkbox" value="${cat.id}" checked onchange="applyFilters()">
+                    <span>${cat.name}</span>
+                </label>
+            `).join('');
+
+            const styleContainer = document.getElementById('style-filters');
+            styleContainer.innerHTML = styles.map(style => `
+                <label class="filter-option">
+                    <input type="checkbox" value="${style}" checked onchange="applyFilters()">
+                    <span>${style.charAt(0).toUpperCase() + style.slice(1)}</span>
+                </label>
+            `).join('');
+        }
+
+        function renderCatalog() {
+            let filtered = products.filter(p => {
+                const catMatch = currentFilters.categories.includes(p.category);
+                const styleMatch = currentFilters.styles.includes(p.style);
+                const priceMatch = p.price <= currentFilters.maxPrice;
+                return catMatch && styleMatch && priceMatch;
+            });
+
+            const sort = document.getElementById('sort-select').value;
+            if (sort === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+            else if (sort === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+            else if (sort === 'name-asc') filtered.sort((a, b) => a.name.localeCompare(b.name));
+
+            document.getElementById('product-count').textContent = filtered.length;
+            document.getElementById('catalog-products').innerHTML = filtered.length ?
+                filtered.map(p => renderProductCard(p)).join('') :
+                '<p style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-light);">No products match your filters.</p>';
+        }
+
+        function applyFilters() {
+            currentFilters.categories = Array.from(document.querySelectorAll('#category-filters input:checked')).map(i => i.value);
+            currentFilters.styles = Array.from(document.querySelectorAll('#style-filters input:checked')).map(i => i.value);
+            renderCatalog();
+        }
+
+        function clearFilters() {
+            document.querySelectorAll('.filters input[type="checkbox"]').forEach(i => i.checked = true);
+            document.getElementById('max-price').value = 150000;
+            document.getElementById('price-slider').value = 150000;
+            currentFilters = { categories: [...categories.map(c => c.id)], styles: [...styles], maxPrice: 150000 };
+            renderCatalog();
+        }
+
+        function setupPriceSlider() {
+            const slider = document.getElementById('price-slider');
+            const maxInput = document.getElementById('max-price');
+            slider.addEventListener('input', () => {
+                currentFilters.maxPrice = parseInt(slider.value);
+                maxInput.value = slider.value;
+                renderCatalog();
+            });
+            maxInput.addEventListener('change', () => {
+                const val = Math.min(parseInt(maxInput.value) || 0, 150000);
+                slider.value = val;
+                currentFilters.maxPrice = val;
+                renderCatalog();
+            });
+        }
+
+        function sortProducts() { renderCatalog(); }
+
+        function filterByCategory(catId) {
+            showPage('catalog');
+            document.querySelectorAll('#category-filters input').forEach(i => {
+                i.checked = i.value === catId;
+            });
+            applyFilters();
+        }
+
+        // Cart Functions
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty++;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            saveCart();
+            updateCartCount();
+            showToast(`${product.name} added to cart!`);
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            saveCart();
+            updateCartCount();
+            renderCart();
+        }
+
+        function updateQty(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (item) {
+                item.qty += delta;
+                if (item.qty <= 0) {
+                    removeFromCart(productId);
+                    return;
+                }
+            }
+            saveCart();
+            updateCartCount();
+            renderCart();
+        }
+
+        function saveCart() {
+            localStorage.setItem('adnanwoodstore-cart', JSON.stringify(cart));
+        }
+
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cart-count').textContent = count;
+        }
+
+        function getCartTotal() {
+            return cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items');
+            const summary = document.getElementById('cart-summary');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-cart">
+                        <p style="font-size: 60px; margin-bottom: 20px;">🛒</p>
+                        <p>Your cart is empty</p>
+                        <a href="#" class="btn btn-primary" onclick="showPage('catalog')">Continue Shopping</a>
+                    </div>
+                `;
+                summary.style.display = 'none';
+                return;
+            }
+
+            summary.style.display = 'block';
+            container.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <div class="cart-item-img">${item.image ? `<img src="${item.image}" alt="${item.name}">` : item.emoji}</div>
+                    <div class="cart-item-details">
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-price">Rs. ${(item.price * item.qty).toLocaleString()}</div>
+                        <div class="cart-item-qty">
+                            <button class="qty-btn" onclick="updateQty(${item.id}, -1)">-</button>
+                            <span>${item.qty}</span>
+                            <button class="qty-btn" onclick="updateQty(${item.id}, 1)">+</button>
+                            <button class="remove-item" onclick="removeFromCart(${item.id})">Remove</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            const total = getCartTotal();
+            document.getElementById('subtotal').textContent = `Rs. ${total.toLocaleString()}`;
+            document.getElementById('total').textContent = `Rs. ${total.toLocaleString()}`;
+        }
+
+        // Checkout
+        function renderCheckout() {
+            const container = document.getElementById('order-items');
+            container.innerHTML = cart.map(item => `
+                <div class="order-item">
+                    <div class="order-item-name">
+                        ${item.emoji} ${item.name}
+                        <span class="order-item-qty">x${item.qty}</span>
+                    </div>
+                    <span>Rs. ${(item.price * item.qty).toLocaleString()}</span>
+                </div>
+            `).join('');
+
+            const subtotal = getCartTotal();
+            const isAdvance = document.querySelector('input[name="payment"]:checked')?.value === 'advance';
+            const discount = isAdvance ? Math.round(subtotal * 0.05) : 0;
+            const total = subtotal - discount;
+
+            document.getElementById('checkout-subtotal').textContent = `Rs. ${subtotal.toLocaleString()}`;
+            document.getElementById('checkout-discount').textContent = `Rs. ${discount.toLocaleString()}`;
+            document.getElementById('checkout-total').textContent = `Rs. ${total.toLocaleString()}`;
+        }
+
+        document.addEventListener('change', (e) => {
+            if (e.target.name === 'payment') renderCheckout();
+        });
+
+        function handleCheckout(e) {
+            e.preventDefault();
+            if (cart.length === 0) {
+                showToast('Your cart is empty!');
+                return;
+            }
+            showToast('Order placed successfully! We will contact you soon.');
+            cart = [];
+            saveCart();
+            updateCartCount();
+            setTimeout(() => showPage('home'), 2000);
+        }
+
+        // Lightbox
+        function openLightbox(productId) {
+            const product = products.find(p => p.id === productId);
+            const lightboxImage = document.getElementById('lightbox-image');
+            lightboxImage.innerHTML = product.image ? `<img src="${product.image}" alt="${product.name}">` : product.emoji;
+            document.getElementById('lightbox-title').textContent = product.name;
+            document.getElementById('lightbox-price').textContent = `Rs. ${product.price.toLocaleString()}`;
+            document.getElementById('lightbox-desc').textContent = product.description;
+            document.getElementById('lightbox-add-cart').onclick = () => { addToCart(product.id); closeLightbox(); };
+            document.getElementById('lightbox').classList.add('active');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+
+        document.getElementById('lightbox').addEventListener('click', (e) => {
+            if (e.target.id === 'lightbox') closeLightbox();
+        });
+
+        // Toast
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Contact Form
+        function handleContact(e) {
+            e.preventDefault();
+            showToast('Message sent successfully! We will get back to you soon.');
+            e.target.reset();
+        }
+
+        function handleSignIn(e) {
+            e.preventDefault();
+            showToast('Signed in successfully!');
+            setTimeout(() => showPage('home'), 1500);
+        }
+
+        function handleSignUp(e) {
+            e.preventDefault();
+            const pw = document.getElementById('signup-password').value;
+            const confirm = document.getElementById('signup-confirm').value;
+            if (pw !== confirm) {
+                showToast('Passwords do not match!');
+                return;
+            }
+            showToast('Account created successfully!');
+            setTimeout(() => showPage('home'), 1500);
+        }
+    </script>
+</body>
+</html>
